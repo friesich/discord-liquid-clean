@@ -1,0 +1,56 @@
+/**
+ * @name Cloud Background (Monochrome Void)
+ * @description Animated monochrome drifting clouds background with subtle corner vignette for Discord.
+ * @author friesich
+ * @version 1.0.0
+ */
+html,
+body {
+  background-color: #000000 !important;
+  overflow: hidden !important;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 1200px 1200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200' viewBox='0 0 1200 1200'%3E%3Cellipse cx='320' cy='280' rx='155' ry='68' transform='rotate(-24 320 280)' fill='%23ffffff' opacity='0.82'/%3E%3Ccircle cx='445' cy='355' r='62' fill='%23ffffff' opacity='0.65'/%3E%3Ccircle cx='880' cy='260' r='105' fill='%23ffffff' opacity='0.78'/%3E%3Cellipse cx='760' cy='760' rx='175' ry='56' transform='rotate(18 760 760)' fill='%23ffffff' opacity='0.72'/%3E%3Ccircle cx='605' cy='815' r='48' fill='%23ffffff' opacity='0.85'/%3E%3Cellipse cx='240' cy='920' rx='92' ry='128' transform='rotate(32 240 920)' fill='%23ffffff' opacity='0.76'/%3E%3Ccircle cx='1030' cy='980' r='42' fill='%23ffffff' opacity='0.80'/%3E%3C/svg%3E");
+  filter: blur(34px);
+  animation: endlessShapes 40s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes endlessShapes {
+  from { background-position: 0px 0px; }
+  to   { background-position: 1200px -1200px; }
+}
+
+#app-mount {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+#app-mount::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 70% at 0% 0%,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.62) 32%,
+    rgba(0, 0, 0, 0.16) 62%,
+    transparent 100%
+  );
+}
+
+#app-mount > div {
+  position: relative;
+  z-index: 1;
+}
