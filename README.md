@@ -8,7 +8,7 @@
 
 A modular Vencord theme pack split into 3 independent `.theme.css` files so you can enable only what you need:
 
-1. **`LiquidGlass.theme.css`** — iOS Liquid Glass design: floating translucent panels, capsules, modals, Top Dynamic Island, and GPU-optimized `backdrop-filter`.
+1. **`LiquidGlass.theme.css`** — iOS Liquid Glass design: floating translucent panels, capsules, modals, and GPU-optimized `backdrop-filter`.
 2. **`CloudBackground.theme.css`** — Monochrome void background with drifting white clouds and corner vignette.
 3. **`CleanDiscord.theme.css`** — Removes Discord bloat & Nitro clutter:
    - **Sidebar:** Nitro, Shop, Quests tabs, Favorites star, "Find or start a conversation" button, and "Wave" button in DMs.
@@ -39,7 +39,7 @@ A modular Vencord theme pack split into 3 independent `.theme.css` files so you 
 
 Модульний набір тем для Vencord, розділений на 3 незалежні файли `.theme.css`, щоб можна було вмикати лише потрібне:
 
-1. **`LiquidGlass.theme.css`** — дизайн у стилі iOS Liquid Glass: напівпрозорі панелі, капсули, модальні вікна, верхній Dynamic Island та оптимізований `backdrop-filter`.
+1. **`LiquidGlass.theme.css`** — дизайн у стилі iOS Liquid Glass: напівпрозорі панелі, капсули, модальні вікна та оптимізований `backdrop-filter`.
 2. **`CloudBackground.theme.css`** — монохромний чорний фон із плаваючими білими хмарами та віньєткою.
 3. **`CleanDiscord.theme.css`** — очищення Discord від зайвого:
    - **Бічна панель:** вкладки Nitro, Магазин, Завдання, зірочка «Обране», кнопка «Знайти або почати бесіду» та кнопка «Помахати» в ОП.
@@ -70,7 +70,7 @@ A modular Vencord theme pack split into 3 independent `.theme.css` files so you 
 
 Модульный набор тем для Vencord, разделённый на 3 независимых файла `.theme.css` — можно включать только то, что нужно:
 
-1. **`LiquidGlass.theme.css`** — дизайн в стиле iOS Liquid Glass: полупрозрачные панели, капсулы, модальные окна, верхний Dynamic Island и облегчённый `backdrop-filter`.
+1. **`LiquidGlass.theme.css`** — дизайн в стиле iOS Liquid Glass: полупрозрачные панели, капсулы, модальные окна и облегчённый `backdrop-filter`.
 2. **`CloudBackground.theme.css`** — монохромный чёрный фон с плывущими белыми облаками и виньеткой.
 3. **`CleanDiscord.theme.css`** — полная очистка Discord от лишнего:
    - **Боковая панель:** вкладки Nitro, Магазин, Задания, звёздочка «Избранное», кнопка «Найти или начать беседу» и кнопка «Помахать» в ЛС.
@@ -101,7 +101,7 @@ A modular Vencord theme pack split into 3 independent `.theme.css` files so you 
 
 Modularny zestaw motywów dla Vencord, podzielony na 3 niezależne pliki `.theme.css`, dzięki czemu możesz włączyć tylko wybrane elementy:
 
-1. **`LiquidGlass.theme.css`** — styl iOS Liquid Glass: półprzezroczyste panele, kapsuły, okna modalne, górny Dynamic Island oraz zoptymalizowany `backdrop-filter`.
+1. **`LiquidGlass.theme.css`** — styl iOS Liquid Glass: półprzezroczyste panele, kapsuły, okna modalne oraz zoptymalizowany `backdrop-filter`.
 2. **`CloudBackground.theme.css`** — monochromatyczne czarne tło z dryfującymi białymi chmurami i winietą.
 3. **`CleanDiscord.theme.css`** — oczyszczanie Discorda ze zbędnych elementów:
    - **Panel boczny:** zakładki Nitro, Sklep, Zadania, gwiazdka Ulubione, przycisk „Znajdź lub rozpocznij rozmowę” oraz „Pomachaj” w DM.
