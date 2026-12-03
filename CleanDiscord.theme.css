@@ -1,15 +1,152 @@
 /**
  * @name Clean Discord
- * @description Removes Nitro, Shop, Quests, Favorites, Nameplates, Guild Tags, Avatar Decorations, Profile Effects/Frames, Wishlist, and menu clutter.
+ * @description Removes Nitro, Shop, Quests, Favorites, Nameplates, Guild Tags, Avatar Decorations, Profile Effects/Frames, Wishlist, GIF badges, and menu/input clutter.
  * @author friesich
  * @version 1.0.0
  */
+
+:root {
+  --clean-nitro-tabs: none;
+  --clean-dm-search: none;
+  --clean-wave-button: none;
+  --clean-guild-tags: none;
+  --clean-favorites: none;
+  --clean-context-menus: none;
+  --clean-wishlist: none;
+  --clean-friends-since: none;
+  --clean-top-bar: none;
+  --clean-add-friend-hints: none;
+  --clean-gif-badge: none;
+  --clean-input-buttons: none;
+  --clean-nameplates: none;
+  --clean-profile-cosmetics: none;
+}
 
 [class*="privateChannels_"] li[class*="channel_"]:has(a[href="/store"]),
 [class*="privateChannels_"] li[class*="channel_"]:has(a[href="/shop"]),
 [class*="privateChannels_"] li[class*="channel_"]:has(a[href="/quest-home"]),
 [class*="privateChannels_"] li[class*="channel_"]:has(a[href^="/quests"]) {
-  display: none !important;
+  display: var(--clean-nitro-tabs) !important;
+}
+
+[class*="privateChannels_"] [class*="searchBar_"] {
+  display: var(--clean-dm-search) !important;
+}
+
+[class*="privateChannels_"] [class*="wave"],
+[class*="privateChannels_"] [aria-label*="Помахать" i],
+[class*="privateChannels_"] [aria-label*="Wave" i],
+[class*="privateChannels_"] [class*="channel_"] button:not([class*="close"]):not([aria-label*="Закрыть" i]):not([aria-label*="Close" i]) {
+  display: var(--clean-wave-button) !important;
+}
+
+span[class*="clanTag"],
+div[class*="clanTag"],
+span[class*="guildTag"],
+div[class*="guildTag"],
+span[class*="chiplet"],
+div[class*="chiplet"] {
+  display: var(--clean-guild-tags) !important;
+}
+
+[data-list-item-id="guildsnav___favorites"],
+[class*="guilds_"] [class*="listItem_"]:has([data-list-item-id="guildsnav___favorites"]),
+[class*="guilds_"] [class*="listItem_"]:has([aria-label*="Избранное" i]),
+[class*="guilds_"] [class*="listItem_"]:has([aria-label*="Favorites" i]) {
+  display: var(--clean-favorites) !important;
+}
+
+#user-context-mark-channel-read,
+[id^="user-context-favorite"],
+#user-context-call,
+#user-context-note,
+#user-context-invite-to-listen,
+#user-context-apps,
+#user-context-invite-to-server,
+#user-context-ignore,
+[id^="user-context-mute"],
+#user-context [id^="user-context-devmode-copy-id-"] ~ [id^="user-context-devmode-copy-id-"],
+#user-context [id*="copy-channel"],
+#user-context [role="group"]:has(> #user-context-invite-to-listen),
+#user-context [role="group"]:has(> [id^="user-context-mute"]),
+#user-context [role="group"]:has(> #user-context-invite-to-listen) + [role="separator"],
+#user-context [role="group"]:has(> [id^="user-context-mute"]) + [role="separator"],
+[id^="gdm-context-favorite"],
+[id^="gdm-context-mute"],
+[id^="gdm-context-edit"],
+#gdm-context [role="group"]:has([id^="gdm-context-edit"]),
+#gdm-context [role="group"]:has([id^="gdm-context-mute"]),
+#gdm-context [role="group"]:has([id^="gdm-context-edit"]) + [role="separator"],
+#gdm-context [role="group"]:has([id^="gdm-context-mute"]) + [role="separator"],
+[role="menu"] [role="separator"] + [role="separator"] {
+  display: var(--clean-context-menus) !important;
+}
+
+[role="tab"][aria-label*="Вишлист" i],
+[role="tab"][aria-label*="Wishlist" i],
+[role="tab"][data-tab-id*="WISHLIST" i],
+[role="tab"][id*="WISHLIST" i],
+[class*="wishlist" i],
+[aria-label*="Вишлист" i],
+[aria-label*="Wishlist" i],
+[data-tab-id*="WISHLIST"],
+[id*="WISHLIST"],
+[class*="cards_"] > section:not([class*="container_"]):has(> [class*="overlay_"][class*="container_"]),
+[class*="userProfile"] div[class*="container_"]:has([class*="wishlist" i]):not(:has([class*="avatar_"])):not(:has([class*="note_"])),
+[class*="userProfile"] section:has([class*="wishlist" i]):not(:has([class*="avatar_"])):not(:has([class*="note_"])) {
+  display: var(--clean-wishlist) !important;
+}
+
+[class*="friendsSince"],
+[class*="section_"]:has([class*="friendsSince"]),
+[aria-label*="Друзья с" i],
+[aria-label*="Friends Since" i] {
+  display: var(--clean-friends-since) !important;
+}
+
+[class*="bar_"] [aria-label*="Почта" i],
+[class*="bar_"] [aria-label*="Входящие" i],
+[class*="bar_"] [aria-label*="Inbox" i],
+[class*="bar_"] [aria-label*="Помощь" i],
+[class*="bar_"] [aria-label*="Help" i],
+[class*="bar_"] a[href*="support.discord.com"],
+[class*="bar_"] [class*="recentsIcon"],
+[class*="bar_"] [class*="inbox" i],
+[class*="toolbar_"] [aria-label*="Почта" i],
+[class*="toolbar_"] [aria-label*="Входящие" i],
+[class*="toolbar_"] [aria-label*="Inbox" i],
+[class*="toolbar_"] [aria-label*="Помощь" i],
+[class*="toolbar_"] [aria-label*="Help" i],
+[class*="toolbar_"] a[href*="support.discord.com"],
+[class*="toolbar_"] [class*="recentsIcon"],
+[class*="toolbar_"] [class*="inbox" i],
+[class*="toolbar_"] [aria-label*="групповую" i],
+[class*="toolbar_"] [aria-label*="групповой" i],
+[class*="toolbar_"] [aria-label*="New Group DM" i],
+[class*="bar_"] [class*="backForwardButtons_"],
+[class*="bar_"] > [class*="leading_"] {
+  display: var(--clean-top-bar) !important;
+}
+
+[class*="peopleColumn_"]:has([class*="addFriend"]) > header + div,
+[class*="peopleColumn_"]:has(form) > header + div,
+[class*="peopleColumn_"]:has([class*="addFriend"]) form + div,
+[class*="addFriendInputWrapper"] + div,
+[class*="addFriendEmptyState"],
+[class*="addFriendHint"] {
+  display: var(--clean-add-friend-hints) !important;
+}
+
+div[class*="gifTag"],
+span[class*="gifTag"],
+[class*="gifBadge"] {
+  display: var(--clean-gif-badge) !important;
+}
+
+[class*="channelTextArea_"] [class*="buttons_"] > [class*="channelAppLauncher"],
+[class*="channelTextArea_"] [class*="buttons_"] > div:has([aria-label*="Подарить" i], [aria-label*="gift" i], [aria-label*="стикер" i], [aria-label*="sticker" i], [aria-label*="эмодзи" i], [aria-label*="emoji" i], [aria-label*="Приложения" i], [aria-label*="Apps" i]),
+[class*="channelTextArea_"] [class*="buttons_"] > button:is([aria-label*="Подарить" i], [aria-label*="gift" i], [aria-label*="стикер" i], [aria-label*="sticker" i], [aria-label*="эмодзи" i], [aria-label*="emoji" i], [aria-label*="Приложения" i], [aria-label*="Apps" i]) {
+  display: var(--clean-input-buttons) !important;
 }
 
 [class*="nameplate_"],
@@ -19,7 +156,21 @@
 [class*="member_"] [class*="childContainer_"] > [class*="container_"],
 [class*="channel_"] [style*="linear-gradient"],
 [class*="member_"] [style*="linear-gradient"] {
-  display: none !important;
+  display: var(--clean-nameplates) !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+[class*="avatarDecoration"],
+[class*="profileFrame"],
+[class*="profileEffects"],
+[class*="profileEffect"],
+[class*="userProfileOuter"] [class*="effects_"],
+[class*="userProfileOuter"] [class*="effect_"],
+[class*="userProfileOuter"] > img,
+[class*="outer_"] > [class*="effects_"],
+[class*="outer_"] > img {
+  display: var(--clean-profile-cosmetics) !important;
   animation: none !important;
   transition: none !important;
 }
@@ -30,32 +181,7 @@
   background-image: none !important;
 }
 
-/* Скрытие серверных тегов (Guild / Clan Tags) везде, включая список друзей */
-span[class*="clanTag"],
-div[class*="clanTag"],
-span[class*="guildTag"],
-div[class*="guildTag"],
-span[class*="chiplet"],
-div[class*="chiplet"] {
-  display: none !important;
-}
-
-/* Скрытие украшений аватарок (шлемов/рамок), рамок профиля и эффектов профиля (завес), баннеры остаются */
-[class*="avatarDecoration"],
-[class*="profileFrame"],
-[class*="profileEffects"],
-[class*="profileEffect"],
-[class*="userProfileOuter"] [class*="effects_"],
-[class*="userProfileOuter"] [class*="effect_"],
-[class*="userProfileOuter"] > img,
-[class*="outer_"] > [class*="effects_"],
-[class*="outer_"] > img {
-  display: none !important;
-  animation: none !important;
-}
-
-/* Убираем пустой отступ вокруг профиля, который остаётся после скрытия рамки */
-div:has(> [class*="profileFrame"]),
+[class*="layer_"] div:has(> [class*="profileFrame"]),
 [role="dialog"]:has([class*="profileFrame"]),
 [role="dialog"]:has([class*="profileFrame"]) > div,
 [class*="popout_"]:has([class*="profileFrame"]),
@@ -68,7 +194,6 @@ div:has(> [class*="profileFrame"]),
   margin: 0 !important;
 }
 
-/* Сброс кастомных цветов/градиентов профиля — делаем идентичным обычному профилю (баннер остаётся) */
 .custom-user-profile-theme,
 [class*="userProfileOuterThemed"],
 [class*="userProfileInnerThemed"],
@@ -100,12 +225,8 @@ div:has(> [class*="profileFrame"]),
   background-image: none !important;
 }
 
-/* Фон модального окна полного профиля — как в Параметрах */
-[role="dialog"].custom-user-profile-theme,
-[class*="modal_"].custom-user-profile-theme,
-[class*="root_"].custom-user-profile-theme,
-[data-mana-component="layer-modal"]:has([class*="banner_"]),
-[role="dialog"]:has([class*="banner_"]),
+[class*="modal_"].custom-user-profile-theme:not(:has([data-mana-component="layer-modal"])):not(:has([data-mana-component="modal"])),
+[class*="root_"].custom-user-profile-theme:not(:has([data-mana-component="layer-modal"])):not(:has([data-mana-component="modal"])),
 [role="dialog"]:has([class*="banner_"]) > [class*="root_"],
 [role="dialog"]:has([class*="banner_"]) [class*="outer_"],
 [role="dialog"] [class*="userProfileModalOuter"],
@@ -119,14 +240,12 @@ div:has(> [class*="profileFrame"]),
     rgba(255, 255, 255, 0.08) 100%
   ) !important;
   backdrop-filter: blur(14px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
   border-radius: 22px !important;
   box-shadow: var(--lg-specular, inset 0 1px 0 rgba(255, 255, 255, 0.14)), 0 24px 64px rgba(0, 0, 0, 0.78) !important;
   overflow: visible;
 }
 
-/* Сброс кастомных шрифтов и градиентов ников (Display Name Styles) на обычный шрифт */
 [class*="dnsFont_"],
 [class*="displayNameStyles"],
 [class*="usernameGradient"],
@@ -145,84 +264,21 @@ div:has(> [class*="profileFrame"]),
   animation: none !important;
 }
 
-/* Очистка контекстного меню пользователя/ЛС от лишних пунктов */
-#user-context-mark-channel-read,
-[id^="user-context-favorite"],
-#user-context-call,
-#user-context-note,
-#user-context-invite-to-listen,
-#user-context-apps,
-#user-context-invite-to-server,
-#user-context-ignore,
-[id^="user-context-mute"],
-#user-context [id^="user-context-devmode-copy-id-"] ~ [id^="user-context-devmode-copy-id-"],
-#user-context [id*="copy-channel"],
-#user-context [role="group"]:has(> #user-context-invite-to-listen),
-#user-context [role="group"]:has(> [id^="user-context-mute"]),
-#user-context [role="group"]:has(> #user-context-invite-to-listen) + [role="separator"],
-#user-context [role="group"]:has(> [id^="user-context-mute"]) + [role="separator"],
-#user-context [role="separator"] + [role="separator"] {
-  display: none !important;
-}
-
 #user-context [class*="scroller_"] {
   padding-top: 6px !important;
   padding-bottom: 6px !important;
-}
-
-/* Скрытие вкладки и виджета «Вишлист» (Wishlist) в профилях без скрытия самой панели */
-[role="tab"][aria-label*="Вишлист" i],
-[role="tab"][aria-label*="Wishlist" i],
-[role="tab"][data-tab-id*="WISHLIST" i],
-[role="tab"][id*="WISHLIST" i],
-[class*="wishlist" i],
-[aria-label*="Вишлист" i],
-[aria-label*="Wishlist" i],
-[data-tab-id*="WISHLIST" i],
-[id*="WISHLIST" i],
-[class*="cards_"] > section:not([class*="container_"]):has(> [class*="overlay_"][class*="container_"]),
-div[class*="container_"]:has([class*="wishlist" i]):not(:has([class*="avatar_"])):not(:has([class*="note_"])),
-section:has([class*="wishlist" i]):not(:has([class*="avatar_"])):not(:has([class*="note_"])) {
-  display: none !important;
-}
-
-/* Скрытие «Друзья с» в профиле */
-[class*="friendsSince" i],
-[class*="section_"]:has([class*="friendsSince" i]),
-[aria-label*="Друзья с" i],
-[aria-label*="Friends Since" i] {
-  display: none !important;
-}
-
-/* Скрытие «Избранное» (звёздочки) на левой панели серверов */
-[data-list-item-id="guildsnav___favorites"],
-[class*="guilds_"] [class*="listItem_"]:has([data-list-item-id="guildsnav___favorites"]),
-[class*="guilds_"] [class*="listItem_"]:has([aria-label*="Избранное" i]),
-[class*="guilds_"] [class*="listItem_"]:has([aria-label*="Favorites" i]) {
-  display: none !important;
-}
-
-/* Убираем внешнюю прямоугольную и синюю обводку при фокусе в поиске (Друзья и др.) */
-[class*="searchBar_"] {
-  overflow: hidden !important;
-  flex-shrink: 0 !important;
 }
 
 [class*="peopleColumn_"] [class*="searchBar_"] {
   min-height: 36px !important;
 }
 
-[class*="peopleColumn_"] div:has(> [class*="searchBar_"]) {
-  flex-shrink: 0 !important;
-}
-
-[class*="searchBar_"] *,
-[class*="searchBar_"] *:focus,
-[class*="searchBar_"] *:focus-within,
-[class*="searchBar_"] *:hover,
 [class*="searchBar_"] input,
 [class*="searchBar_"] input:focus,
 [class*="searchBar_"] input:focus-visible,
+[class*="searchBar_"] input:hover,
+[class*="searchBar_"] [class*="inner_"],
+[class*="searchBar_"] [class*="inner_"]:focus-within,
 [class*="tabBody_"] div:has(> [class*="searchBar_"]),
 [class*="peopleColumn_"] div:has(> [class*="searchBar_"]),
 [class*="peopleColumn_"] [class*="container_"]:has([class*="searchBar_"]),
@@ -235,92 +291,53 @@ section:has([class*="wishlist" i]):not(:has([class*="avatar_"])):not(:has([class
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
+  flex-shrink: 0 !important;
 }
 
-/* Скрытие кнопки «Помахать» (Wave) в списке ЛС */
-[class*="privateChannels_"] [class*="wave" i],
-[class*="privateChannels_"] [aria-label*="Помахать" i],
-[class*="privateChannels_"] [aria-label*="Wave" i],
-[class*="privateChannels_"] [class*="channel_"] button:not([class*="close" i]):not([aria-label*="Закрыть" i]):not([aria-label*="Close" i]) {
-  display: none !important;
-}
-
-/* Очистка контекстного меню групповой беседы (#gdm-context) */
-[id^="gdm-context-favorite"],
-[id^="gdm-context-mute"],
-[id^="gdm-context-edit"],
-#gdm-context [role="group"]:has([id^="gdm-context-edit"]),
-#gdm-context [role="group"]:has([id^="gdm-context-mute"]),
-#gdm-context [role="group"]:has([id^="gdm-context-edit"]) + [role="separator"],
-#gdm-context [role="group"]:has([id^="gdm-context-mute"]) + [role="separator"],
-#gdm-context [role="separator"] + [role="separator"] {
-  display: none !important;
-}
-
-/* Скрытие кнопки «Найти или начать беседу» сверху списка ЛС */
-[class*="privateChannels_"] > [class*="searchBar_"],
-[class*="privateChannels_"] [class*="searchBar_"] {
-  display: none !important;
-}
-
-/* Скрытие кнопок «Почта / Входящие» (Inbox) и «Помощь» (?) в верхней панели */
-[class*="bar_"] [aria-label*="Почта" i],
-[class*="bar_"] [aria-label*="Входящие" i],
-[class*="bar_"] [aria-label*="Inbox" i],
-[class*="bar_"] [aria-label*="Помощь" i],
-[class*="bar_"] [aria-label*="Help" i],
-[class*="bar_"] a[href*="support.discord.com"],
-[class*="bar_"] [class*="recentsIcon"],
-[class*="bar_"] [class*="inbox" i],
-[class*="trailing_"] [aria-label*="Почта" i],
-[class*="trailing_"] [aria-label*="Inbox" i],
-[class*="trailing_"] [class*="inbox" i],
-[class*="toolbar_"] [aria-label*="Почта" i],
-[class*="toolbar_"] [aria-label*="Входящие" i],
-[class*="toolbar_"] [aria-label*="Inbox" i],
-[class*="toolbar_"] [aria-label*="Помощь" i],
-[class*="toolbar_"] [aria-label*="Help" i],
-[class*="toolbar_"] a[href*="support.discord.com"],
-[class*="toolbar_"] [class*="recentsIcon"],
-[class*="toolbar_"] [class*="inbox" i] {
-  display: none !important;
-}
-
-/* Очистка вкладки «Добавить в друзья»: блок «Где ещё можно завести друзей» и подсказка */
-[class*="peopleColumn_"]:has([class*="addFriend" i]) > header + *,
-[class*="peopleColumn_"]:has(form) > header + *,
-[class*="peopleColumn_"]:has([class*="addFriend" i]) form + *,
-[class*="addFriendInputWrapper" i] + *,
-[class*="addFriendEmptyState" i],
-[class*="addFriendHint" i] {
-  display: none !important;
-}
-
-/* Убираем яркую белую обводку при клике по форме «Добавить в друзья» */
-[class*="addFriendInputWrapper" i],
-[class*="addFriendInputWrapper" i]:focus-within,
-[class*="addFriendInputWrapper" i] *:focus {
+[class*="addFriendInputWrapper"],
+[class*="addFriendInputWrapper"]:focus-within,
+[class*="addFriendInputWrapper"] input:focus,
+[class*="addFriendInputWrapper"] textarea:focus {
   outline: none !important;
   box-shadow: none !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   --__focus-ring-color: transparent !important;
 }
 
-/* Скрытие кнопки «Создать групповую беседу» в верхней панели вкладки «Друзья» */
-[class*="toolbar_"] [aria-label*="групповую" i],
-[class*="toolbar_"] [aria-label*="групповой" i],
-[class*="toolbar_"] [aria-label*="New Group DM" i] {
-  display: none !important;
+[data-mana-component="layer-modal"],
+[class*="outerContainer_"]:has(> [data-mana-component="modal"]),
+[role="dialog"]:has(> [class*="outerContainer_"]),
+[role="dialog"][class*="modal_"]:has([data-mana-component="layer-modal"]),
+[class*="modalRoot_"]:has([data-mana-component="layer-modal"]) {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-/* Скрытие стрелок навигации (Назад / Вперёд) в верхней панели, оставляя правые кнопки справа */
-[class*="bar_"] [class*="backForwardButtons_"],
-[class*="bar_"] > [class*="leading_"] {
-  display: none !important;
+[class*="referenceContainer_"] + [class*="container_"],
+[class*="referenceContainer_"] + [class*="container_"] > [class*="outer_"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
 }
 
-[class*="bar_"] > [class*="trailing_"] {
-  margin-left: auto !important;
+[class*="referenceContainer_"] + [class*="container_"] > [class*="outer_"] > [class*="inner_"] {
+  background: var(--lg-glass-bg-elevated) !important;
+  border: 1px solid var(--lg-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--lg-specular-soft), 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+[class*="accountPopoutButtonWrapper_"],
+[class*="accountPopoutButtonWrapper_"]:hover,
+[class*="accountPopoutButton_"],
+[class*="accountPopoutButton_"]:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 [class*="peopleColumn_"] [class*="container_"]:focus-within,
