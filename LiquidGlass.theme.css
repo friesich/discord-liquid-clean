@@ -682,7 +682,7 @@ button[class*="lookOutlined_"]:active {
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
   border-radius: 22px !important;
   box-shadow: var(--lg-specular), 0 24px 64px rgba(0, 0, 0, 0.78) !important;
-  overflow: hidden;
+  overflow: visible;
 }
 
 [class*="sidebarRegion_"],
