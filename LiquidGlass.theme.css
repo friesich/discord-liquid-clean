@@ -4,10 +4,11 @@
  * @author friesich
  * @version 1.0.0
  */
+
 :root {
   --panel-opacity: 0.34;
 
-  /* Liquid Glass Tokens */
+
   --lg-glass-bg: rgba(14, 15, 20, 0.44);
   --lg-glass-bg-soft: rgba(10, 11, 16, 0.32);
   --lg-glass-bg-elevated: rgba(18, 20, 27, 0.62);
@@ -86,7 +87,7 @@
   --focus-primary: rgba(255, 255, 255, 0.35) !important;
   --input-border: rgba(255, 255, 255, 0.14) !important;
 
-  /* 1. Монохромные акценты вместо стандартного синего Blurple (включая Mana UI) */
+
   --bg-brand: rgba(255, 255, 255, 0.18) !important;
   --background-brand: rgba(255, 255, 255, 0.18) !important;
   --brand-360: rgba(255, 255, 255, 0.36) !important;
@@ -113,7 +114,6 @@
   --control-brand-foreground-new: #ffffff !important;
 }
 
-/* Прозрачные структурные контейнеры (без backdrop-filter на обёртках!) */
 [class*="bg_"],
 [class*="app_"],
 [class*="layers_"],
@@ -132,16 +132,10 @@
   background: transparent !important;
 }
 
-/* ==========================================================================
-   3. iOS Liquid Glass: Парящие стеклянные острова (Spatial Layout)
-   ========================================================================== */
-
-/* Панель серверов — стеклянная капсула слева */
 [class*="wrapper_"][class*="guilds_"] {
   background: var(--lg-glass-bg) !important;
   background-image: var(--lg-sheen) !important;
   backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
   border: 1px solid var(--lg-border) !important;
   border-radius: 24px !important;
   margin: 8px 0 8px 8px !important;
@@ -151,12 +145,10 @@
   overflow: hidden;
 }
 
-/* Список каналов / ЛС — стеклянный сайдбар */
 [class*="sidebarList_"] {
   background: var(--lg-glass-bg) !important;
   background-image: var(--lg-sheen) !important;
   backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
   border: 1px solid var(--lg-border) !important;
   border-radius: 22px !important;
   margin: 8px 0 8px 8px !important;
@@ -164,13 +156,16 @@
   overflow: hidden;
 }
 
-/* Верхняя панель и выравнивание кнопок управления окном */
 [class*="bar_"]:has(> [class*="title_"]) {
   height: 36px !important;
   min-height: 36px !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   align-items: center !important;
+}
+
+[class*="bar_"] > [class*="trailing_"] {
+  margin-left: auto !important;
 }
 
 [class*="bar_"] > [class*="trailing_"],
@@ -186,7 +181,6 @@
   padding-bottom: 0 !important;
 }
 
-/* Нижняя левая панель пользователя и войса (без backdrop-filter на родителе, чтобы не ломать fixed у Dynamic Island) */
 [class*="panels_"] {
   background: var(--lg-glass-bg-elevated) !important;
   background-image: var(--lg-sheen-strong) !important;
@@ -201,10 +195,8 @@
 [class*="panels_"] > div:not(#vc-spotify-player) {
   background: transparent !important;
   backdrop-filter: var(--lg-blur-heavy);
-  -webkit-backdrop-filter: var(--lg-blur-heavy);
 }
 
-/* Живой перелив блика (Liquid Specular Shimmer) по поверхности острова */
 [class*="panels_"]::after {
   content: "";
   position: absolute;
@@ -232,16 +224,17 @@
   animation: lgShimmerSweep 1.35s var(--lg-spring) forwards;
 }
 
-/* Когда активен войс или музыка/активность — остров приподнимается и мягко дышит */
 [class*="panels_"]:has([class*="connection_"]),
 [class*="panels_"]:has([class*="rtcConnectionStatus_"]),
 [class*="panels_"]:has([class*="activityPanel_"]),
 [class*="panels_"]:has([class*="vc-spotify"]) {
   border-color: rgba(255, 255, 255, 0.36) !important;
-  animation: lgIslandBreath 4.2s ease-in-out infinite;
+  box-shadow:
+    var(--lg-specular),
+    0 14px 38px rgba(0, 0, 0, 0.52),
+    0 0 20px rgba(255, 255, 255, 0.10) !important;
 }
 
-/* Глянцевые круглые кнопки управления (микрофон, наушники, настройки) */
 [class*="panels_"] button[class*="button_"] {
   border-radius: 999px !important;
   background: rgba(255, 255, 255, 0.06) !important;
@@ -263,24 +256,6 @@
   100% { transform: translateX(120%); }
 }
 
-@keyframes lgIslandBreath {
-  0%, 100% {
-    box-shadow:
-      var(--lg-specular),
-      0 14px 38px rgba(0, 0, 0, 0.52),
-      0 0 18px rgba(255, 255, 255, 0.08);
-  }
-  50% {
-    box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
-      inset 1px 0 0.5px rgba(255, 255, 255, 0.16),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.42),
-      0 16px 42px rgba(0, 0, 0, 0.58),
-      0 0 26px rgba(255, 255, 255, 0.16);
-  }
-}
-
-/* Основная область чата / друзей — лёгкая дымчатая вуаль для 100% читаемости */
 [class*="chatContent_"],
 [class*="peopleColumn_"] {
   background: rgba(8, 9, 13, 0.34) !important;
@@ -291,31 +266,26 @@
   overflow: hidden;
 }
 
-/* Верхняя шапка канала / друзей — матовое стекло (только верхний бар, не заголовки списков) */
 section[class*="title_"][class*="container_"],
 [class*="subtitleContainer_"] > [class*="title_"],
 [class*="header_"][class*="clickable_"] {
   background: rgba(14, 15, 20, 0.48) !important;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%) !important;
   backdrop-filter: blur(10px) saturate(130%);
-  -webkit-backdrop-filter: blur(10px) saturate(130%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
-/* Сброс стиля шапки для секционных заголовков внутри списков («В сети — 17» и т.п.) */
 [class*="peopleColumn_"] [class*="title_"],
 [class*="sectionTitle_"],
 [class*="membersGroup_"] {
   background: transparent !important;
   background-image: none !important;
   backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-/* Список участников справа */
 [class*="membersWrap_"],
 [class*="members_"] {
   background: transparent !important;
@@ -325,7 +295,6 @@ section[class*="title_"][class*="container_"],
   background: var(--lg-glass-bg-soft) !important;
   background-image: var(--lg-sheen) !important;
   backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
   border: 1px solid var(--lg-border) !important;
   border-radius: 22px !important;
   margin: 8px 8px 8px 0 !important;
@@ -333,7 +302,6 @@ section[class*="title_"][class*="container_"],
   overflow: hidden;
 }
 
-/* Колонка «Активность» (Active Now) */
 [class*="nowPlayingColumn_"] {
   background: transparent !important;
   margin: 8px 8px 8px 0 !important;
@@ -343,7 +311,6 @@ section[class*="title_"][class*="container_"],
   background: var(--lg-glass-bg-elevated) !important;
   background-image: var(--lg-sheen-strong) !important;
   backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
   border: 1px solid var(--lg-border) !important;
   border-radius: 20px !important;
   box-shadow: var(--lg-specular), 0 8px 24px rgba(0, 0, 0, 0.36) !important;
@@ -354,10 +321,6 @@ section[class*="title_"][class*="container_"],
   transform: translateY(-2px);
   border-color: var(--lg-border-strong) !important;
 }
-
-/* ==========================================================================
-   4. Поле ввода сообщения (iOS Floating Glass Capsule)
-   ========================================================================== */
 
 [class*="form_"] {
   padding-left: 16px !important;
@@ -374,7 +337,6 @@ section[class*="title_"][class*="container_"],
   background: var(--lg-glass-bg-elevated) !important;
   background-image: var(--lg-sheen-strong) !important;
   backdrop-filter: var(--lg-blur-heavy);
-  -webkit-backdrop-filter: var(--lg-blur-heavy);
   border: 1px solid var(--lg-border-strong) !important;
   border-radius: 26px !important;
   box-shadow: var(--lg-specular), 0 10px 30px rgba(0, 0, 0, 0.45) !important;
@@ -399,30 +361,30 @@ section[class*="title_"][class*="container_"],
   border-radius: 26px !important;
 }
 
-/* Полоса поиска */
+[class*="channelTextArea_"] [class*="buttons_"] {
+  padding-right: 6px !important;
+}
+
 [class*="searchBar_"] {
   background: rgba(255, 255, 255, 0.08) !important;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, transparent 100%) !important;
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 999px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
   outline: none !important;
-  transition: all 0.22s var(--lg-spring) !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  transition: background-color 0.22s var(--lg-spring), border-color 0.22s var(--lg-spring), box-shadow 0.22s var(--lg-spring) !important;
 }
 
 [class*="searchBar_"]:focus-within,
-[class*="searchBar_"]:focus,
-[class*="searchBar_"] input:focus,
-[class*="searchBar_"] [class*="inner_"]:focus-within {
+[class*="searchBar_"]:focus {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.32) !important;
   outline: none !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Убираем стандартную синюю обводку фокуса Discord везде */
 *:focus,
 *:focus-visible,
 [class*="focusRing_"] {
@@ -430,11 +392,6 @@ section[class*="title_"][class*="container_"],
   --__focus-ring-color: rgba(255, 255, 255, 0.30) !important;
 }
 
-/* ==========================================================================
-   5. Тактильные стеклянные пилюли (Каналы, ЛС, Друзья, Серверы)
-   ========================================================================== */
-
-/* Иконки серверов с пружинной физикой iOS */
 [class*="listItem_"] [class*="wrapper_"] svg,
 [class*="listItem_"] [class*="childWrapper_"] {
   transition: transform 0.28s var(--lg-bounce), box-shadow 0.25s ease !important;
@@ -450,7 +407,6 @@ section[class*="title_"][class*="container_"],
   transform: scale(0.93);
 }
 
-/* Пункты каналов, ЛС, участников и друзей */
 [class*="interactive_"],
 [class*="link_"][class*="wrapper_"],
 [class*="peopleListItem_"],
@@ -485,10 +441,6 @@ section[class*="title_"][class*="container_"],
     0 4px 14px rgba(0, 0, 0, 0.25) !important;
 }
 
-/* ==========================================================================
-   6. Сообщения, Эмбеды, Реакции и Кнопки
-   ========================================================================== */
-
 [class*="message_"] {
   border-radius: 14px !important;
   transition: background-color 0.18s ease, box-shadow 0.18s ease !important;
@@ -499,7 +451,6 @@ section[class*="title_"][class*="container_"],
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Реакции — глянцевые стеклянные пилюли */
 [class*="reaction_"] {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -518,12 +469,9 @@ section[class*="title_"][class*="container_"],
   border-color: rgba(255, 255, 255, 0.34) !important;
 }
 
-/* Эмбеды и блоки кода */
 [class*="embedFull_"] {
-  background: rgba(16, 18, 24, 0.58) !important;
+  background: rgba(16, 18, 24, 0.72) !important;
   background-image: var(--lg-sheen) !important;
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
   border-radius: 16px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
@@ -538,7 +486,6 @@ section[class*="title_"][class*="container_"],
   border-radius: 12px !important;
 }
 
-/* Кнопки, брендовые пилюли, тумблеры, слайдеры и @упоминания — всё в серебристо-белом стекле */
 button[class*="lookFilled_"],
 button[class*="lookOutlined_"],
 [class*="button_"][class*="colorPrimary_"],
@@ -614,7 +561,6 @@ button[class*="lookOutlined_"]:active {
   transform: scale(0.95);
 }
 
-/* @Упоминания, ссылки, ползунки громкости и тумблеры без синего */
 [class*="mention"] {
   background: rgba(255, 255, 255, 0.12) !important;
   color: #ffffff !important;
@@ -635,12 +581,7 @@ button[class*="lookOutlined_"]:active {
   border: 1px solid rgba(255, 255, 255, 0.38) !important;
 }
 
-/* ==========================================================================
-   7. Попапы, Меню, Модалки, Профили и Настройки (iOS Control Center Sheet)
-   ========================================================================== */
-
 [class*="menu_"],
-[class*="root_"][class*="modal_"],
 [class*="popout_"],
 [class*="userPopoutOuter_"],
 [class*="userProfileOuter_"],
@@ -650,25 +591,21 @@ button[class*="lookOutlined_"]:active {
   background: var(--lg-glass-bg-modal) !important;
   background-image: var(--lg-sheen-strong) !important;
   backdrop-filter: var(--lg-blur-heavy) !important;
-  -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
   border: 1px solid var(--lg-border-strong) !important;
   border-radius: 22px !important;
   box-shadow: var(--lg-specular), 0 24px 64px rgba(0, 0, 0, 0.72) !important;
 }
 
-/* Затемнение фона за модалками (без собственного блюра, чтобы стекло модалки красиво размывало фон и белые переливы) */
 [class*="backdrop_"] {
   background-color: rgba(0, 0, 0, 0.38) !important;
   backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
 
-/* Параметры и крупные модальные окна — полупрозрачное жидкое стекло с градиентным бликом */
 [class*="standardSidebarView_"],
-[role="dialog"][class*="modal_"],
-[role="dialog"] > [class*="modal_"],
-[data-mana-component="layer-modal"],
-[class*="modalRoot_"] {
+[class*="root_"][class*="modal_"]:not(:has([data-mana-component="layer-modal"])):not(:has([data-mana-component="modal"])),
+[data-mana-component="modal"],
+[data-mana-component="layer-modal"] > [role="dialog"],
+[data-mana-component="layer-modal"] > div > [role="dialog"] {
   background: rgba(10, 11, 16, 0.68) !important;
   background-image: linear-gradient(
     135deg,
@@ -678,7 +615,6 @@ button[class*="lookOutlined_"]:active {
     rgba(255, 255, 255, 0.08) 100%
   ) !important;
   backdrop-filter: blur(12px) saturate(135%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
   border-radius: 22px !important;
   box-shadow: var(--lg-specular), 0 24px 64px rgba(0, 0, 0, 0.78) !important;
@@ -702,23 +638,29 @@ button[class*="lookOutlined_"]:active {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
 }
 
-/* Всплывающие подсказки (Tooltips) */
 [class*="tooltip_"] {
   background: rgba(18, 20, 26, 0.86) !important;
   backdrop-filter: blur(10px) saturate(130%);
-  -webkit-backdrop-filter: blur(10px) saturate(130%);
   border: 1px solid rgba(255, 255, 255, 0.20) !important;
   border-radius: 12px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
-/* ==========================================================================
-   8. Минималистичные скроллбары iOS и выделение текста
-   ========================================================================== */
-
 ::-webkit-scrollbar {
   width: 6px !important;
   height: 6px !important;
+}
+
+[class*="sidebarList_"] [class*="scroller_"],
+[class*="privateChannels_"] [class*="scroller_"] {
+  scrollbar-width: none !important;
+}
+
+[class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar,
+[class*="privateChannels_"] [class*="scroller_"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 ::-webkit-scrollbar-track {
@@ -739,4 +681,3 @@ button[class*="lookOutlined_"]:active {
   background: rgba(255, 255, 255, 0.26);
   color: #ffffff;
 }
-
